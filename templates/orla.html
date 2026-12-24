@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Projeto de Revitalização da Orla do Rio Jacuí, SOJAPA{% endblock %}
+{% block meta_description %}Acompanhe o Projeto de Revitalização da Orla do Rio Jacuí na Praia Velha, em Cachoeira do Sul, conduzido pela SOJAPA com parceiros técnicos e públicos.{% endblock %}
+
+{% block content %}
+<section class="page-opener">
+  <div class="container page-opener__grid">
+    <h1>Revitalização da Orla do Rio Jacuí</h1>
+    <div class="split-body">
+      <p class="lead">Requalificação da Praia Velha para lazer, turismo e preservação ribeirinha.</p>
+      <a class="btn" href="{{ url_for('sojapa.participe') }}">Apoiar projeto</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec-m" aria-labelledby="localizacao-orla">
+  <div class="container split-5-7">
+    <div class="split-body">
+      <h2 id="localizacao-orla">Onde nasce a nova frente do rio</h2>
+      <p>A intervenção concentra-se na região histórica da Praia Velha e Praça Velha, nas proximidades do Clube de Caça, Pesca e Tiro, reconectando moradores e visitantes à margem do Jacuí.</p>
+      <dl class="fact-list">
+        <div>
+          <dt>Elaboração técnica atual</dt>
+          <dd>Jacuhy Consultoria Ambiental, contratada em outubro de 2025 para desenvolver os estudos e o projeto em 12 meses.</dd>
+        </div>
+        <div>
+          <dt>Viabilização institucional</dt>
+          <dd>Termo de Fomento nº 016/2025 com a Prefeitura Municipal e emenda impositiva de R$ 20 mil destinada pelo Legislativo.</dd>
+        </div>
+        <div>
+          <dt>Perspectivas arquitetônicas</dt>
+          <dd><span class="fill" data-fill="pranchas-orla">Pranchas e renderizações oficiais da Jacuhy Ambiental a inserir após liberação da diretoria</span></dd>
+        </div>
+      </dl>
+    </div>
+
+    <figure class="photo-wrap">
+      <div class="photo-frame" data-slot="orla-praia-velha" data-alt="Praia Velha em Cachoeira do Sul, entre a Rua Moron e a Rua Esperanto">
+        <img src="{{ url_for('static', filename='img/bacia-baixo-jacui-sema.jpg') }}" width="800" height="450" fetchpriority="high" alt="Vista aberta do Rio Jacuí e mata ciliar">
+      </div>
+      <figcaption class="photo-caption">Trecho do Rio Jacuí (substituir pela foto oficial da Praia Velha, entre a Rua Moron e a Rua Esperanto).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec-s sec-well" aria-labelledby="cronograma-orla">
+  <div class="container">
+    <div class="head-split">
+      <h2 id="cronograma-orla">Etapas documentadas de 2024 a 2026</h2>
+      <p class="lead">Do pré-projeto universitário com a UFSM até a audiência pública aberta à comunidade na Câmara.</p>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Período</th>
+          <th scope="col">Marco do projeto</th>
+          <th scope="col">Registro público</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in etapas %}
+        <tr>
+          <td class="num">{{ item.periodo }}</td>
+          <td><b>{{ item.marco }}</b></td>
+          <td>{{ item.detalhe }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

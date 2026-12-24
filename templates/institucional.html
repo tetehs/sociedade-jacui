@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Quem Somos, Transparência e Marca, SOJAPA{% endblock %}
+{% block meta_description %}História desde 1999, diretoria atual, prestação de contas de fomentos públicos, parceiros e kit de identidade visual em SVG e PNG da SOJAPA.{% endblock %}
+
+{% block content %}
+<section class="page-opener">
+  <div class="container page-opener__grid">
+    <h1>Governança, transparência e marca</h1>
+    <div class="split-body">
+      <p class="lead">Desde 1999 unindo voluntários, escolas e instituições pelo Rio Jacuí.</p>
+      <a class="btn" href="#identidade-visual">Baixar logos</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec-m" aria-labelledby="missao-diretoria">
+  <div class="container split-6-6">
+    <div class="split-body">
+      <h2 id="missao-diretoria">Missão civil e lemas históricos</h2>
+      <p>{{ entidade.finalidade }}</p>
+      <p>Ao longo de mais de duas décadas, a associação consolidou os chamados comunitários “O Rio Jacuí é a nossa maior riqueza”, “Unidos pelo Jacuí” e “Não deixem morrer meu rio”, mantendo forte vínculo voluntário com os clubes do Movimento Rotário local.</p>
+      <p>Dados registrais: <span class="fill" data-fill="cnpj-estatuto">CNPJ e estatuto social consolidado em confirmação com a secretaria da entidade</span>.</p>
+    </div>
+
+    <div>
+      <table class="data-table" aria-label="Diretoria e coordenação técnica da SOJAPA">
+        <thead>
+          <tr>
+            <th scope="col">Função institucional</th>
+            <th scope="col">Titular</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for membro in diretoria %}
+          <tr>
+            <td>{{ membro.cargo }}</td>
+            <td>{{ membro.nome }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sec-s sec-well" aria-labelledby="transparencia-fomentos">
+  <div class="container">
+    <div class="head-split">
+      <h2 id="transparencia-fomentos">Recursos públicos e editais sociais</h2>
+      <p class="lead">Fomentos municipais, editais judiciais e fundos cooperativos aplicados integralmente em projetos ambientais.</p>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Fonte e período</th>
+          <th scope="col">Aplicação comprovada</th>
+          <th scope="col">Montante ou escopo</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for rec in recursos %}
+        <tr>
+          <td>{{ rec.instrumento }}</td>
+          <td>{{ rec.destinacao }}</td>
+          <td class="num">{{ rec.valor }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec-m" aria-labelledby="linha-tempo">
+  <div class="container rows-layout">
+    <div class="split-body">
+      <h2 id="linha-tempo">Linha do tempo documental</h2>
+      <p class="lead">Marcos levantados nas atas públicas, imprensa local e registros oficiais de 1999 a dezembro de 2026.</p>
+    </div>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Data</th>
+          <th scope="col">Acontecimento registrado</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for data, fato in linha_do_tempo %}
+        <tr>
+          <td class="num">{{ data }}</td>
+          <td>{{ fato }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec-s sec-well" id="identidade-visual" aria-labelledby="titulo-marca">
+  <div class="container">
+    <div class="head-split">
+      <h2 id="titulo-marca">Identidade visual em SVG e PNG</h2>
+      <p class="lead">Folha verde com veios hidrográficos azuis do Rio Jacuí, restaurada em alta definição e vetorizada para uso institucional.</p>
+    </div>
+
+    <div class="brand-grid">
+      {% for item in kit_marca %}
+      <article class="brand-tile">
+        <div class="brand-stage {% if 'negativa' in item.arquivo %}brand-stage--dark{% endif %}">
+          <img src="{{ url_for('static', filename=item.arquivo) }}" width="320" height="220" loading="lazy" alt="{{ item.titulo }}">
+        </div>
+        <div class="split-body">
+          <h3>{{ item.titulo }}</h3>
+          <p class="brand-format">{{ item.formato }}. {{ item.uso }}</p>
+        </div>
+        <a class="btn btn--secondary" href="{{ url_for('static', filename=item.arquivo) }}" download>Baixar arquivo</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec-m" aria-labelledby="titulo-parceiros">
+  <div class="container">
+    <div class="head-split">
+      <h2 id="titulo-parceiros">Articulação e parceiros recorrentes</h2>
+      <p class="lead">Órgãos públicos, universidade, cooperativas e entidades que somam forças pelas margens do Jacuí.</p>
+    </div>
+
+    <ul class="partners-list">
+      {% for p in parceiros %}
+      <li>{{ p }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

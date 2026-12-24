@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Semana do Rio Jacuí e Ações Ambientais, SOJAPA{% endblock %}
+{% block meta_description %}Edições da Semana do Rio Jacuí, concursos estudantis, entrega de lixeiras ecológicas e bebedouros e mutirões da SOJAPA em Cachoeira do Sul.{% endblock %}
+
+{% block content %}
+<section class="page-opener">
+  <div class="container page-opener__grid">
+    <h1>Semana do Jacuí e ações costeiras</h1>
+    <div class="split-body">
+      <p class="lead">Educação nas escolas, concursos estudantis, plantio nativo e cuidado das margens.</p>
+      <a class="btn" href="{{ entidade.instagram_url }}" target="_blank" rel="noopener noreferrer">Abrir Instagram</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec-m" aria-labelledby="edicoes-semana">
+  <div class="container">
+    <div class="head-split">
+      <h2 id="edicoes-semana">Três edições mobilizando Cachoeira do Sul</h2>
+      <p class="lead">Calendário anual com palestras, concursos de desenho, poesia e fotografia e entregas à rede pública.</p>
+    </div>
+
+    <div class="editions-grid">
+      {% for s in semanas %}
+      <article class="edition-block">
+        <div class="split-body">
+          <h3>{{ s.edicao }}</h3>
+          <p class="edition-meta"><time>{{ s.data }}</time>, {{ s.tema }}</p>
+          <p>{{ s.destaques }}</p>
+        </div>
+        <a class="text-link" href="{{ s.fonte_url }}" target="_blank" rel="noopener noreferrer">Consultar publicação oficial</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="sec-s sec-well" aria-labelledby="campo-equipamentos">
+  <div class="container split-6-6">
+    <div class="split-body">
+      <h2 id="campo-equipamentos">Equipamentos nas escolas e presença no rio</h2>
+      <p>Com projetos aprovados junto à Vara de Execuções Penais, Vara de Execuções Criminais e Fundo Social do Sicredi Gerações, a SOJAPA converte recursos em estrutura concreta de educação ambiental.</p>
+      <dl class="fact-list">
+        <div>
+          <dt>Lixeiras ecológicas para coleta seletiva</dt>
+          <dd>46 conjuntos entregues às escolas municipais em outubro de 2025 e mais 30 unidades destinadas à Secretaria Municipal de Educação em novembro de 2026.</dd>
+        </div>
+        <div>
+          <dt>Bebedouros comunitários e hospitalares</dt>
+          <dd>7 equipamentos entregues em novembro de 2026 a C-18, Mococa, Botafogo, Bahia, Escola Tonon, Oncologia do HCB e Ucasp.</dd>
+        </div>
+        <div>
+          <dt>Trilha Aquática e mutirões costeiras</dt>
+          <dd>Apoio à Travessia 300 em São Lourenço, lançamento dos 38 km da Trilha Aquática do Rio Jacuí, plantio de ciprestes na Praça Honorato e limpeza da Praia Nova.</dd>
+        </div>
+      </dl>
+    </div>
+
+    <figure class="photo-wrap">
+      <div class="photo-frame" data-slot="acoes-margem" data-alt="Margem do Rio Jacuí durante atividade de educação e conservação costeira">
+        <img src="{{ url_for('static', filename='img/margem-jacui-prefeitura.jpg') }}" width="800" height="450" loading="lazy" alt="Margem do Rio Jacuí com orientação ambiental em Cachoeira do Sul">
+      </div>
+      <figcaption class="photo-caption">Ações educativas e limpeza das margens aproximam escolas e comunidade da conservação do Jacuí.</figcaption>
+    </figure>
+  </div>
+</section>
+{% endblock %}

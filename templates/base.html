@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SOJAPA, Sociedade Jacuí de Preservação Ambiental{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Associação civil sem fins lucrativos fundada em 1999 em Cachoeira do Sul para defesa do Rio Jacuí e revitalização da orla.{% endblock %}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='icons/favicon.svg') }}">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='icons/favicon.png') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/apple-touch-icon.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Fredoka:wght@500;600&family=Lexend:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='6') }}">
+</head>
+<body>
+  <a class="skip" href="#conteudo-principal">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="{{ url_for('sojapa.inicio') }}" aria-label="SOJAPA, Sociedade Jacuí de Preservação Ambiental, página inicial">
+        <img src="{{ url_for('static', filename='img/logo-sojapa-header-folha.svg') }}" width="174" height="68" alt="SOJAPA">
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-name">Sociedade Jacuí</span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="menu-principal">
+        Menu
+      </button>
+
+      <nav class="nav-menu" id="menu-principal" data-nav-menu aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="{{ url_for('sojapa.inicio') }}" {% if pagina_ativa == 'inicio' %}aria-current="page"{% endif %}>Início</a></li>
+          <li><a href="{{ url_for('sojapa.projeto_orla') }}" {% if pagina_ativa == 'orla' %}aria-current="page"{% endif %}>Projeto da Orla</a></li>
+          <li><a href="{{ url_for('sojapa.acoes') }}" {% if pagina_ativa == 'acoes' %}aria-current="page"{% endif %}>Semana e Ações</a></li>
+          <li><a href="{{ url_for('sojapa.institucional') }}" {% if pagina_ativa == 'institucional' %}aria-current="page"{% endif %}>Institucional</a></li>
+        </ul>
+        <a class="btn btn--nav" href="{{ url_for('sojapa.participe') }}" {% if pagina_ativa == 'participe' %}aria-current="page"{% endif %}>Participar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-mast">
+        <p class="footer-mast__title">Sociedade Jacuí de Preservação Ambiental</p>
+        <img class="footer-mast__logo" src="{{ url_for('static', filename='img/logo-sojapa-emblema-negativa.png') }}" width="946" height="767" loading="lazy" alt="Emblema da Sociedade Jacuí de Preservação Ambiental">
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-note">
+          <p>Associação civil sem fins lucrativos fundada em 1999 em Cachoeira do Sul, RS.</p>
+          <p>Defesa das bacias hidrográficas do Rio Jacuí e educação ambiental comunitária.</p>
+        </div>
+
+        <ul class="footer-nav">
+          <li><a href="{{ url_for('sojapa.projeto_orla') }}">Projeto da Orla</a></li>
+          <li><a href="{{ url_for('sojapa.acoes') }}">Semana do Rio Jacuí</a></li>
+          <li><a href="{{ url_for('sojapa.institucional') }}">Transparência e Marca</a></li>
+          <li><a href="{{ url_for('sojapa.participe') }}">Voluntariado</a></li>
+          <li><a href="{{ entidade.instagram_url }}" target="_blank" rel="noopener noreferrer">Instagram {{ entidade.instagram_handle }}</a></li>
+        </ul>
+      </div>
+
+      <p class="footer-credits" data-credits>
+        Fotografias e referências aéreas: acervo público da <a href="https://www.cachoeiradosul.rs.gov.br/" target="_blank" rel="noopener noreferrer">Prefeitura Municipal de Cachoeira do Sul</a>, <a href="https://www.gov.br/dnit/pt-br" target="_blank" rel="noopener noreferrer">Departamento Nacional de Infraestrutura de Transportes</a>, <a href="https://commons.wikimedia.org/wiki/File:Ponte_do_Fandango.jpg" target="_blank" rel="noopener noreferrer">Robispierre Giuliani (CC BY-SA 3.0)</a> e <a href="https://sema.rs.gov.br/" target="_blank" rel="noopener noreferrer">Secretaria do Meio Ambiente do RS</a>.
+      </p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js', v='7') }}"></script>
+  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

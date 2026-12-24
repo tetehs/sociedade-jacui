@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Participe e Contato, SOJAPA Cachoeira do Sul{% endblock %}
+{% block meta_description %}Como apoiar a Sociedade Jacuí de Preservação Ambiental como voluntário, escola parceira ou instituição em Cachoeira do Sul.{% endblock %}
+
+{% block content %}
+<section class="page-opener">
+  <div class="container page-opener__grid">
+    <h1>Junte-se à defesa do Rio Jacuí</h1>
+    <div class="split-body">
+      <p class="lead">Voluntários, escolas e empresas constroem cada mutirão e etapa da orla.</p>
+      <a class="btn" href="{{ entidade.instagram_url }}" target="_blank" rel="noopener noreferrer">Falar no Instagram</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec-m" aria-labelledby="canal-voluntariado">
+  <div class="container split-6-6">
+    <div class="split-body">
+      <h2 id="canal-voluntariado">Canais diretos e atendimento</h2>
+      <p>Enquanto o endereço eletrônico oficial da entidade passa por validação junto à diretoria para conexão direta deste formulário, todas as mensagens e convites para palestras em escolas são recebidos pelo perfil institucional no Instagram.</p>
+      <dl class="fact-list">
+        <div>
+          <dt>Canal público ativo</dt>
+          <dd><a class="text-link" href="{{ entidade.instagram_url }}" target="_blank" rel="noopener noreferrer">instagram.com/sociedade_jacui</a></dd>
+        </div>
+        <div>
+          <dt>E-mail e telefone institucionais</dt>
+          <dd><span class="fill" data-fill="email-oficial">E-mail e telefone da secretaria a confirmar com a gestão 2026</span></dd>
+        </div>
+        <div>
+          <dt>Sede e correspondência</dt>
+          <dd><span class="fill" data-fill="endereco-sede">Endereço institucional em Cachoeira do Sul a confirmar</span></dd>
+        </div>
+      </dl>
+    </div>
+
+    <div>
+      <form class="contact-form" data-endpoint="" novalidate aria-label="Cadastro de interesse para voluntariado ou parceria">
+        <div class="field-group">
+          <label for="nome">Nome completo ou instituição</label>
+          <input id="nome" name="nome" type="text" autocomplete="name" required>
+        </div>
+
+        <div class="field-group">
+          <label for="email">E-mail para retorno</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" required>
+        </div>
+
+        <div class="field-group">
+          <label for="frente">Como deseja colaborar</label>
+          <select id="frente" name="frente">
+            <option value="voluntariado">Mutirões de limpeza e plantio de mudas</option>
+            <option value="escola">Palestra ou atividade da Semana do Rio Jacuí em escola</option>
+            <option value="parceria">Apoio institucional ou empresarial ao Projeto da Orla</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" required></textarea>
+        </div>
+
+        <button class="btn btn--secondary" type="submit">Enviar interesse</button>
+        <p class="form-help" id="ajuda-formulario" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}
